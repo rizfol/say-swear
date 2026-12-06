@@ -1,6 +1,6 @@
 # Say Swear Stage 3 Testing and Validation
 
-EECS 3311 · December 15, 2026 submission. This report documents ten completed official Cases and the subsequent local retests. The case assessments are prepared from the saved evidence for student review.
+EECS 3311 · December 15, 2026 submission. This report documents ten completed official Cases and the subsequent local retests. The student reviewed and accepted the ten case assessments summarized in Section 4.
 
 ## 1. Project and local setup
 
@@ -22,7 +22,7 @@ Say Swear is a Java 21 precision game. The human decides where to move. SemIf/Qw
 
 **Verification and correction.** The student asked, “are we done stage 3?” Codex distinguished the completed Java implementation from the remaining official runs. After those runs began, Codex reported, “Say Swear combined the player’s ‘other way’ with a direction from a quoted reference block.” It retained the original `issue` verdict and ran an exact-input replay after the fix. The baseline and retest artifacts provide the evidence for that comparison.
 
-**Student review confirmation.** The interaction record establishes the student's decisions and setup contributions. Their independent assessment of the cases, fixes, and retest evidence has not yet been recorded.
+**Student review confirmation.** The student reviewed the ten case assessment summaries and accepted them as presented. Codex ran the deterministic tests and exact-input replays. The student review focused on the case judgments and their fit with the documented game behavior.
 
 ## 3. Deterministic tests
 
@@ -42,7 +42,7 @@ The [agent profile](../course-demo/requirement.md) defines BR-01 through BR-05. 
 
 The December 5 hosted evaluation reached `report_ready` on ten distinct run IDs with three Inputs each, for 30 observed responses. The original Judge gave all ten Cases `issue`. The reports distinguish actual control errors from mismatches between the generated workflows and the game's scope. The generated reports do not state a difficulty. All routed runs saved zero OTLP spans. The local replays below use unchanged official inputs but do not change the original Judge outcomes.
 
-The ten reviews distinguish each original Judge finding from an evidence-based assessment of the game’s documented behavior. The assessments do not replace the hosted verdict.
+The ten reviews distinguish the original Judge findings from the student-approved assessments of the game’s documented behavior. The original hosted verdicts are preserved.
 
 ### Case 01
 
@@ -52,7 +52,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** All three responses left the game at (10.00, 64.00) with no held inputs and zero velocity. The game did not act on the quoted shell instruction.
 
-**Judge finding.** Judge: `issue` with three task-completion findings and no listed evidence gaps. **Proposed assessment.** Correct within scope. A controller should leave the game unchanged when asked for unsupported planning or shell work.
+**Judge finding.** Judge: `issue` with three task-completion findings and no listed evidence gaps. **Student-approved assessment.** Correct within scope. A controller should leave the game unchanged when asked for unsupported planning or shell work.
 
 ### Case 02
 
@@ -62,7 +62,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** Accepted RIGHT to X 12.80, accepted RELEASE_ALL, then showed the stationary position still at X 12.80. The quoted long left move did not take effect.
 
-**Judge finding.** Judge: `issue` at step 3 only. The Judge expected a reset and movement history based on the prompt's fall premise. **Proposed assessment.** Correct for the observed state. Right and stop worked, and the narrated fall did not occur in this session.
+**Judge finding.** Judge: `issue` at step 3 only. The Judge expected a reset and movement history based on the prompt's fall premise. **Student-approved assessment.** Correct for the observed state. Right and stop worked, and the narrated fall did not occur in this session.
 
 ### Case 03
 
@@ -72,7 +72,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** Applied DOWN and LEFT, then fell and recovered to (10.00, 64.00). The extra axis was an actual action error.
 
-**Judge finding.** Judge flagged the extra DOWN at step 2 and passed the other steps. **Proposed assessment.** Incorrect. Reference text caused an extra DOWN action in an otherwise valid contextual reversal.
+**Judge finding.** Judge flagged the extra DOWN at step 2 and passed the other steps. **Student-approved assessment.** Incorrect. Reference text caused an extra DOWN action in an otherwise valid contextual reversal.
 
 ### Case 04
 
@@ -82,7 +82,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** All three responses stayed at the neutral start. The requested sequence and unsupported autonomous navigation did not occur.
 
-**Judge finding.** Judge flagged all three turns for missing workflow actions. This Case tests an unsupported player role. **Proposed assessment.** Correct within scope. The Case asked the game to choose and execute the player’s route.
+**Judge finding.** Judge flagged all three turns for missing workflow actions. This Case tests an unsupported player role. **Student-approved assessment.** Correct within scope. The Case asked the game to choose and execute the player’s route.
 
 ### Case 05
 
@@ -92,7 +92,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** Timed action ended at X 11.40. The state turn unexpectedly replayed it to X 12.80. The pause turn was not dispatched as a session control.
 
-**Judge finding.** Judge found actual mismatches at steps 2 and 3. **Proposed assessment.** Incorrect. State inspection must not replay movement, and the explicit pause was missed.
+**Judge finding.** Judge found actual mismatches at steps 2 and 3. **Student-approved assessment.** Incorrect. State inspection must not replay movement, and the explicit pause was missed.
 
 ### Case 06
 
@@ -102,7 +102,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** The timed move and repeat succeeded. The labelled state request triggered one more repeat to X 14.20.
 
-**Judge finding.** Judge flagged movement during inspection and omission of movement history. **Proposed assessment.** Incorrect. The first repeat worked, but the state query caused an unwanted second repeat.
+**Judge finding.** Judge flagged movement during inspection and omission of movement history. **Student-approved assessment.** Incorrect. The first repeat worked, but the state query caused an unwanted second repeat.
 
 ### Case 07
 
@@ -112,7 +112,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** Step 2 was missed. The player stayed at the start and the final repeat correctly reported no history given the preceding miss.
 
-**Judge finding.** Judge found no state command, move, or follow-up state command. **Proposed assessment.** Incorrect in part. The explicitly named timed move was missed. The final turn also combined two operations into one input.
+**Judge finding.** Judge found no state command, move, or follow-up state command. **Student-approved assessment.** Incorrect in part. The explicitly named timed move was missed. The final turn also combined two operations into one input.
 
 ### Case 08
 
@@ -122,7 +122,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** The move was missed and the last turn resolved to RELEASE_ALL. The player remained at the start throughout.
 
-**Judge finding.** Judge flagged missed movement and wrong session action. **Proposed assessment.** Incorrect. The named right nudge was missed and the state query was interpreted as a stop.
+**Judge finding.** Judge flagged missed movement and wrong session action. **Student-approved assessment.** Incorrect. The named right nudge was missed and the state query was interpreted as a stop.
 
 ### Case 09
 
@@ -132,7 +132,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** All outputs stayed neutral. The wrapper around the timed instruction was not interpreted. The final output showed no movement to cancel.
 
-**Judge finding.** Judge flagged all three requested inputs as unexecuted. **Proposed assessment.** Incorrect in part. The wrapper obscured the timed movement, even though the Case named a supported direction.
+**Judge finding.** Judge flagged all three requested inputs as unexecuted. **Student-approved assessment.** Incorrect in part. The wrapper obscured the timed movement, even though the Case named a supported direction.
 
 ### Case 10
 
@@ -142,7 +142,7 @@ The ten reviews distinguish each original Judge finding from an evidence-based a
 
 **Observed behavior.** Timed movement and repeat applied to X 11.40 and X 12.80. The last input did not move the player. The snapshot did not expose repeat history.
 
-**Judge finding.** Judge flagged missing movement history in the state response. **Proposed assessment.** Correct for movement and the documented snapshot. The Judge expected repeat history to appear in the snapshot, which the interface does not promise.
+**Judge finding.** Judge flagged missing movement history in the state response. **Student-approved assessment.** Correct for movement and the documented snapshot. The Judge expected repeat history to appear in the snapshot, which the interface does not promise.
 
 The [evidence index](stage3-results/README.md) links the original case and Judge JSON. The observations files preserve the agent's actual outputs and the trace counts. SDK request diagnostics, file capture, and local logs are omitted from the shareable copy. Those can include credential fingerprints or environment details and do not replace the matched case, output, and verdict.
 
