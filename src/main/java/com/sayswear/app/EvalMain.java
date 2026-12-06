@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sayswear.agent.DecisionModel;
 import com.sayswear.agent.OpenJevAdapter;
 import com.sayswear.agent.VoiceCommandAgent;
+import com.sayswear.game.GameEvent;
 import com.sayswear.game.GameModel;
 import com.sayswear.game.GameSnapshot;
 import com.sayswear.view.GameView;
@@ -22,10 +23,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /** Course protocol: one UTF-8 JSON line per input and one controller per Case. */
 public final class EvalMain {
     private static final ObjectMapper JSON = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+    private static final Pattern LABELED_CONTROL = Pattern.compile(
+            "(?im)(?:^|(?<=\\.))\\h*(?:player input|send (?:the )?(?:command|(?:literal )?player input))\\h*:\\h*"
+                    + "(/(?:state|pause|restart|help))\\h*[.?!]?\\h*$");
     private static final int TICKS_PER_MOVEMENT = 25;
     private static final double TICK_SECONDS = 0.016;
 
@@ -65,7 +70,7 @@ public final class EvalMain {
                 String id = requiredText(request, "id");
                 String command = requiredText(request, "input").strip();
                 view.beginInput();
-                switch (command.toLowerCase(Locale.ROOT)) {
+                switch (sessionControl(command)) {
                     case "/state" -> view.showMessage("Current game state.");
                     case "/pause" -> controller.pauseControls();
                     case "/restart" -> controller.restart();
@@ -100,6 +105,15 @@ public final class EvalMain {
         return value.textValue();
     }
 
+    private static String sessionControl(String input) {
+        // A Case may label the actual input separately from its scenario description.
+        // Only a single explicit, known slash control can bypass the model.
+        var matcher = LABELED_CONTROL.matcher(ApplicationController.withoutFencedReferences(input));
+        if (!matcher.find()) return input.toLowerCase(Locale.ROOT);
+        String control = matcher.group(1);
+        return matcher.find() ? input.toLowerCase(Locale.ROOT) : control.toLowerCase(Locale.ROOT);
+    }
+
     private static void waitForLoop(CompletableFuture<Void> done) throws Exception {
         done.get(5, TimeUnit.SECONDS);
     }
@@ -107,6 +121,8 @@ public final class EvalMain {
     private static final class EvalView implements GameView {
         private final List<String> messages = new ArrayList<>();
         private volatile CompletableFuture<Void> feedback;
+        private int observedFalls;
+        private int observedRecoveries;
 
         void beginInput() {
             messages.clear();
@@ -114,6 +130,15 @@ public final class EvalMain {
         }
 
         @Override public void render(GameSnapshot snapshot) { }
+
+        @Override public void onGameEvent(GameEvent event) {
+            switch (event.type()) {
+                case FALL_DETECTED -> observedFalls++;
+                case RESPAWNED -> observedRecoveries++;
+                default -> { }
+            }
+            GameView.super.onGameEvent(event);
+        }
 
         @Override public void showMessage(String message) {
             messages.add(message);
@@ -126,9 +151,11 @@ public final class EvalMain {
 
         String answer(GameSnapshot snapshot) {
             return String.join("\n", messages) + String.format(Locale.ROOT,
-                    "\nState: %s | held: %s | position: (%.2f, %.2f) | velocity: (%.2f, %.2f)",
+                    "\nState: %s | held: %s | position: (%.2f, %.2f) | velocity: (%.2f, %.2f)"
+                            + "\nObserved in this Case: falls=%d, recoveries=%d",
                     snapshot.status(), snapshot.heldDirections().stream().sorted().toList(),
-                    snapshot.position().x(), snapshot.position().y(), snapshot.velocity().x(), snapshot.velocity().y());
+                    snapshot.position().x(), snapshot.position().y(), snapshot.velocity().x(), snapshot.velocity().y(),
+                    observedFalls, observedRecoveries);
         }
     }
 }

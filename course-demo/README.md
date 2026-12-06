@@ -2,7 +2,7 @@
 
 This directory adapts the course's `KUMA-Java.zip` runner to the real Say Swear controller and local SemIf/Qwen3.5 4B decision model. The Dockerfile uses Java 21 and the course-pinned KUMA 0.3.10. The Python runner opens one Java process per Case. Each process retains the game, held controls, and repeat history across all Inputs and closes on EOF.
 
-The evaluation session advances the game by 400 ms after each natural-language input, in 16 ms simulation ticks. This lets the judge observe actual movement without making results depend on the pause between inputs. `/state`, `/pause`, `/restart` and `/help` do not advance the simulation. The stdout response contains the matching request ID and observed action feedback, lifecycle messages and game state. Java writes diagnostics to stderr. SemIf uses a custom HTTP adapter without automatic OpenAI SDK tracing. This version reports `telemetry_export_ok: false`. The course runner can save the actual response and report its trace evidence gaps. It exercises the typed command path.
+The evaluation session advances the game by 400 ms after each natural-language input, in 16 ms simulation ticks. This lets the judge observe actual movement without making results depend on the pause between inputs. `/state`, `/pause`, `/restart` and `/help` do not advance the simulation. These four controls can also be the single explicit command after a `Player input:` or `Send the command:` label. The stdout response contains the matching request ID and observed action feedback, lifecycle messages, game state, and counts of actual falls and recoveries in the Case. Markdown code fences in typed input are treated as reference text. Put player commands outside them. Java writes diagnostics to stderr. SemIf uses a custom HTTP adapter without automatic OpenAI SDK tracing. This version reports `telemetry_export_ok: false`. The course runner can save the actual response and report its trace evidence gaps. It exercises the typed command path.
 
 ## 1. Run the course example
 
@@ -32,7 +32,7 @@ From `course-demo` in PowerShell:
 $env:SEMIF_ENDPOINT = 'http://host.docker.internal:8765/decide'
 $env:DECISION_TIMEOUT_MS = '2000'
 $env:PREFLIGHT_INPUTS = '["a little right","again"]'
-$env:PREFLIGHT_EXPECTED = '["Accepted: TIMED_PRESS [RIGHT] for 200 ms\nState: ACTIVE | held: [] | position: (11.40, 64.00) | velocity: (0.00, 0.00)","Accepted: REPEAT_LAST TIMED_PRESS [RIGHT] for 200 ms\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)"]'
+$env:PREFLIGHT_EXPECTED = '["Accepted: TIMED_PRESS [RIGHT] for 200 ms\nState: ACTIVE | held: [] | position: (11.40, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0","Accepted: REPEAT_LAST TIMED_PRESS [RIGHT] for 200 ms\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0"]'
 docker run --rm -e SEMIF_ENDPOINT -e DECISION_TIMEOUT_MS -e PREFLIGHT_INPUTS -e PREFLIGHT_EXPECTED --mount "type=bind,source=$($PWD.Path)/results,target=/results" say-swear-eval:course python preflight.py
 ```
 

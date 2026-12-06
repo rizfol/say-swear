@@ -10,9 +10,12 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
 
 /** Serializes all game/control mutations; AI and microphone work never block the loop. */
 public final class ApplicationController implements GameObserver, AutoCloseable {
+    private static final Pattern FENCED_REFERENCE = Pattern.compile(
+            "(?ms)^\\h*```[^\\r\\n]*\\R.*?(?:^\\h*```\\h*(?:\\R|\\z)|\\z)");
     private final GameModel game;
     private final GameView view;
     private final VoiceCommandAgent agent;
@@ -72,7 +75,20 @@ public final class ApplicationController implements GameObserver, AutoCloseable 
     public GameSnapshot getSnapshot() { return snapshot; }
 
     public void submitTextCommand(String text) {
-        dispatch(() -> submit(text, ++utterance));
+        dispatch(() -> {
+            if (text == null || text.isBlank()) return;
+            // A fenced block is reference material, not a source of movement commands.
+            String instruction = withoutFencedReferences(text);
+            if (instruction.isBlank()) {
+                view.showMessage("No movement instruction recognized; controls are unchanged.");
+                return;
+            }
+            submit(instruction, ++utterance);
+        });
+    }
+
+    static String withoutFencedReferences(String text) {
+        return FENCED_REFERENCE.matcher(text).replaceAll(" ");
     }
 
     /** Microphone callbacks carry the epoch captured when recording began. */
