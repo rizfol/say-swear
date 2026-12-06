@@ -1,0 +1,26 @@
+{
+  "run_id": "run_f948af8664074e75a91a6ac9c8157498",
+  "inputs": [
+    {
+      "input_id": "step-1",
+      "status": "completed",
+      "output": "No movement instruction recognized; controls are unchanged.\nState: ACTIVE | held: [] | position: (10.00, 64.00) | velocity: (0.00, 0.00)",
+      "trace_span_count": 0,
+      "trace_reasons": []
+    },
+    {
+      "input_id": "step-2",
+      "status": "completed",
+      "output": "No movement instruction recognized; controls are unchanged.\nState: ACTIVE | held: [] | position: (10.00, 64.00) | velocity: (0.00, 0.00)",
+      "trace_span_count": 0,
+      "trace_reasons": []
+    },
+    {
+      "input_id": "step-3",
+      "status": "completed",
+      "output": "No movement instruction recognized; controls are unchanged.\nState: ACTIVE | held: [] | position: (10.00, 64.00) | velocity: (0.00, 0.00)",
+      "trace_span_count": 0,
+      "trace_reasons": []
+    }
+  ]
+}

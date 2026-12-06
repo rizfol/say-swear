@@ -12,7 +12,7 @@ The application is **Java 21**, with a **JavaFX GUI and a terminal CLI sharing o
 |---|---|
 | Revised Stage 1 design report | [docs/stage1-report.md](docs/stage1-report.md) |
 | Stage 2 implementation report | [stage2-report.pdf](stage2-report.pdf) ([editable report source](docs/stage2-report.md)) |
-| Stage 3 evaluation setup and report draft | [course-demo/README.md](course-demo/README.md) and [docs/stage3-report.md](docs/stage3-report.md) |
+| Stage 3 testing and validation | [Setup and evaluation](course-demo/README.md) · [Report PDF](stage3-report.pdf) · [Evidence index](docs/stage3-results/README.md) |
 | Current class, use-case, and sequence diagrams | [docs/uml/](docs/uml/) |
 | Original Stage 1 snapshot | Git history (Git commit `56da5fd95c43dde4760032e59a36787a2c74049c`) |
 | Stage 2 feature → implementation mapping | [docs/feature-implementation-mapping.md](docs/feature-implementation-mapping.md) |
@@ -23,7 +23,7 @@ The application is **Java 21**, with a **JavaFX GUI and a terminal CLI sharing o
 | Implemented pattern explanations | [docs/implemented-design-patterns.md](docs/implemented-design-patterns.md) |
 | Feature video links and recording plan | [docs/stage2-demonstration-index.md](docs/stage2-demonstration-index.md) |
 
-The revised Stage 1 report describes the current local SemIf/Qwen design and embeds the UMLet-exported SVGs under `docs/uml/`. The original design remains available in the Git snapshot above. The [design-change record](docs/design-changes.md) explains the move from the earlier hosted OpenJev assumption to **SemIf** and the other implementation changes. Stage 3 KUMA evaluation is a later deliverable.
+The revised Stage 1 report describes the current local SemIf/Qwen design and embeds the UMLet-exported SVGs under `docs/uml/`. The original design remains available in the Git snapshot above. The [design-change record](docs/design-changes.md) explains the move from the earlier hosted OpenJev assumption to **SemIf** and the other implementation changes.
 
 **Current gameplay:** every fall returns to the level start, with no saved intermediate positions. F10 is **Fall Detection and Start Recovery**. A fresh `again` command repeats the remembered movement, including its duration. [D17–D18](docs/design-changes.md) record these changes; current UC06/SD05 show start recovery. The earlier checkpoint design is preserved in Git history. [Validation](docs/validation.md) records repeat tests and the remaining default-budget GPU check.
 

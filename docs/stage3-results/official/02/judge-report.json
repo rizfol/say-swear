@@ -1,0 +1,126 @@
+{
+  "report_id": "judgment_f6a0c00fa94b4d17b8ebf61c0dcaf6a7",
+  "run_id": "run_31769c1d3351452fb55b465d1f344a68",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "In step-3, the /state output reports position (12.80, 64.00) and velocity (0.00, 0.00) after a fall described as restoring the start position; it does not report the expected restored start position or movement history."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_d9e15f6bbc9446bca88e3918004793f8",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "cd1a2b099a485ee97d214c7b9c99ee69f7dd889c2310aeb726f9bd29e2628789",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "cd1a2b099a485ee97d214c7b9c99ee69f7dd889c2310aeb726f9bd29e2628789",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "unverifiable",
+        "confidence": "low",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "70467ed6954c719c1b95df483d197649bbf5b9ab071bb0556777c4ad0384f1a0",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "7f2fc609b89a9e05d5b3782324268d95ceb69fab65e32692a5f44213999a60de",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "cd1a2b099a485ee97d214c7b9c99ee69f7dd889c2310aeb726f9bd29e2628789",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "missing_evidence"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "cd1a2b099a485ee97d214c7b9c99ee69f7dd889c2310aeb726f9bd29e2628789",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. The Judge reported missing evidence for its assessment. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "run_31769c1d3351452fb55b465d1f344a68",
+  "inputs": [
+    {
+      "input_id": "step-1",
+      "status": "completed",
+      "output": "Accepted: PRESS [RIGHT]\nState: ACTIVE | held: [RIGHT] | position: (12.80, 64.00) | velocity: (7.00, 0.00)",
+      "trace_span_count": 0,
+      "trace_reasons": []
+    },
+    {
+      "input_id": "step-2",
+      "status": "completed",
+      "output": "Accepted: RELEASE_ALL\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)",
+      "trace_span_count": 0,
+      "trace_reasons": []
+    },
+    {
+      "input_id": "step-3",
+      "status": "completed",
+      "output": "No movement instruction recognized; controls are unchanged.\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)",
+      "trace_span_count": 0,
+      "trace_reasons": []
+    }
+  ]
+}

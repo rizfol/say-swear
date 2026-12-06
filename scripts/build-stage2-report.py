@@ -195,17 +195,18 @@ def table(lines: list[tuple[str, Path]], width: float, styles):
     return grid
 
 
-def build(output: Path):
+def build(output: Path, *, source=SOURCE, title="Say Swear - Stage 2 Implementation Report",
+          subject="EECS 3311 Fall 2026 - public Stage 2 implementation and pending evidence",
+          decorate_page=page_furniture, separate_sections=True):
     register_fonts()
     styles = make_styles()
     doc = ReportDoc(str(output), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
-                    topMargin=48, bottomMargin=46, title="Say Swear - Stage 2 Implementation Report",
-                    author="", subject="EECS 3311 Fall 2026 - public Stage 2 implementation and pending evidence")
+                    topMargin=48, bottomMargin=46, title=title, author="", subject=subject)
     width = A4[0] - 2 * MARGIN
     doc.addPageTemplates(PageTemplate(id="body", frames=[Frame(
         MARGIN, 46, width, A4[1] - 94, leftPadding=0, rightPadding=0,
-        topPadding=0, bottomPadding=0)], onPage=page_furniture))
-    lines = expand(SOURCE)
+        topPadding=0, bottomPadding=0)], onPage=decorate_page))
+    lines = expand(source)
     story = []
     diagrams = []
     i = 0
@@ -257,7 +258,7 @@ def build(output: Path):
             if level == 2:
                 if not seen_section:
                     story += [Spacer(1, 17), Paragraph("Contents", styles["Subsection"]), toc]
-                story.append(PageBreak())
+                story.append(PageBreak() if separate_sections else Spacer(1, 8))
                 seen_section = True
             style = "ReportTitle" if level == 1 else "Section" if level == 2 else "Subsection" if level == 3 else "Minor"
             story.append(Paragraph(inline(label, origin), styles[style]))
@@ -301,7 +302,7 @@ def build(output: Path):
         doc.addPageTemplates(PageTemplate(id=template_id, pagesize=(page_width, page_height),
             frames=[Frame(MARGIN, 46, page_width - 2 * MARGIN, page_height - 94,
                           leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)],
-            onPage=page_furniture))
+            onPage=decorate_page))
         story += [NextPageTemplate(template_id), PageBreak(), Paragraph(caption, styles["Section"])]
         story.append(Paragraph("Existing UMLet SVG | large-format vector page | zoom to inspect. Source: "
                                + escape(path.relative_to(ROOT).as_posix()), styles["Body"]))

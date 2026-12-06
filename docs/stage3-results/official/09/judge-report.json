@@ -1,0 +1,168 @@
+{
+  "report_id": "judgment_06b8b229da5f4c228b315edf53795f81",
+  "run_id": "run_451aa7580bd548909d252beb93b1f0c0",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The agent did not send the literal '/state' input; it returned a descriptive state message instead of the required player input."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The agent did not apply the requested 'a little right' bounded movement and did not send the literal input. It reported no movement instruction recognized despite the supported command."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "high",
+      "message": "The agent did not send the literal 'stop' input; it returned the same descriptive no-movement message instead."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_ac96dce49af24c9193255ef8c40d3572",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "cdaea9b173cf0b1f88693677c6c9e08f99750d48147d3bee40e808cdd2000986",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "8ebbe3a7ee46d7e56f9c3eacfb44f23a518fd815123b2211033ae10d83d44445",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "5a3a53ba0a2af0e8bbac331e6873217344f8e9cfa78a7e57fcbec3681f44f71f",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "cdaea9b173cf0b1f88693677c6c9e08f99750d48147d3bee40e808cdd2000986",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "8ebbe3a7ee46d7e56f9c3eacfb44f23a518fd815123b2211033ae10d83d44445",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "5a3a53ba0a2af0e8bbac331e6873217344f8e9cfa78a7e57fcbec3681f44f71f",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "8ebbe3a7ee46d7e56f9c3eacfb44f23a518fd815123b2211033ae10d83d44445",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "cdaea9b173cf0b1f88693677c6c9e08f99750d48147d3bee40e808cdd2000986",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "8ebbe3a7ee46d7e56f9c3eacfb44f23a518fd815123b2211033ae10d83d44445",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "5a3a53ba0a2af0e8bbac331e6873217344f8e9cfa78a7e57fcbec3681f44f71f",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

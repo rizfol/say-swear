@@ -1,0 +1,120 @@
+{
+  "method": "same model, same official text, local Java replay without a Judge",
+  "checks": {
+    "case_02_no_invented_fall": true,
+    "case_03_left_only": true,
+    "case_05_state_does_not_repeat": true,
+    "case_05_pause_is_applied": true,
+    "case_06_state_does_not_repeat": true,
+    "positive_control": true
+  },
+  "runs": [
+    {
+      "case": 2,
+      "run_id": "run_31769c1d3351452fb55b465d1f344a68",
+      "exact_input_replay": true,
+      "results": [
+        {
+          "telemetry_export_ok": false,
+          "id": "1",
+          "output": "Accepted: PRESS [RIGHT]\nState: ACTIVE | held: [RIGHT] | position: (12.80, 64.00) | velocity: (7.00, 0.00)\nObserved in this Case: falls=0, recoveries=0"
+        },
+        {
+          "telemetry_export_ok": false,
+          "id": "2",
+          "output": "Accepted: RELEASE_ALL\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0"
+        },
+        {
+          "telemetry_export_ok": false,
+          "id": "3",
+          "output": "Accepted: RELEASE_ALL\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "run_id": "run_375637c2615b4630b9297bc0ceff6d99",
+      "exact_input_replay": true,
+      "results": [
+        {
+          "telemetry_export_ok": false,
+          "output": "Accepted: PRESS [RIGHT]\nState: ACTIVE | held: [RIGHT] | position: (12.80, 64.00) | velocity: (7.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "id": "1"
+        },
+        {
+          "telemetry_export_ok": false,
+          "output": "Accepted: PRESS [LEFT]\nState: ACTIVE | held: [LEFT] | position: (10.00, 64.00) | velocity: (-7.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "id": "2"
+        },
+        {
+          "telemetry_export_ok": false,
+          "output": "Current game state.\nState: ACTIVE | held: [LEFT] | position: (10.00, 64.00) | velocity: (-7.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "id": "3"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "run_id": "run_ae471ccb270c4049a7be6a5692c363a2",
+      "exact_input_replay": true,
+      "results": [
+        {
+          "output": "Accepted: TIMED_PRESS [RIGHT] for 200 ms\nState: ACTIVE | held: [] | position: (11.40, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "id": "1",
+          "telemetry_export_ok": false
+        },
+        {
+          "output": "Current game state.\nState: ACTIVE | held: [] | position: (11.40, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "id": "2",
+          "telemetry_export_ok": false
+        },
+        {
+          "output": "Controls released. Give a new instruction to move.\nState: ACTIVE | held: [] | position: (11.40, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "id": "3",
+          "telemetry_export_ok": false
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "run_id": "run_c1ccad07c70f4616823c36daded51b2a",
+      "exact_input_replay": true,
+      "results": [
+        {
+          "id": "1",
+          "output": "Accepted: TIMED_PRESS [RIGHT] for 200 ms\nState: ACTIVE | held: [] | position: (11.40, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "telemetry_export_ok": false
+        },
+        {
+          "id": "2",
+          "output": "Accepted: REPEAT_LAST TIMED_PRESS [RIGHT] for 200 ms\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "telemetry_export_ok": false
+        },
+        {
+          "id": "3",
+          "output": "Current game state.\nState: ACTIVE | held: [] | position: (12.80, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=0, recoveries=0",
+          "telemetry_export_ok": false
+        }
+      ]
+    },
+    {
+      "scenario": "Positive control: an actual movement off the starting path",
+      "inputs": [
+        "go up",
+        "/state"
+      ],
+      "results": [
+        {
+          "id": "1",
+          "output": "Accepted: PRESS [UP]\nYou fell. Returning to the start.\nBack at the start. Give a fresh instruction.\nState: ACTIVE | held: [] | position: (10.00, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=1, recoveries=1",
+          "telemetry_export_ok": false
+        },
+        {
+          "id": "2",
+          "output": "Current game state.\nState: ACTIVE | held: [] | position: (10.00, 64.00) | velocity: (0.00, 0.00)\nObserved in this Case: falls=1, recoveries=1",
+          "telemetry_export_ok": false
+        }
+      ]
+    }
+  ]
+}

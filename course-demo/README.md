@@ -69,4 +69,19 @@ docker run --rm -e KUMA_API_KEY -e SEMIF_ENDPOINT -e DECISION_TIMEOUT_MS -e KUMA
 
 On Bash, use `export KUMA_MAX_STEPS=3` and `source=$PWD/results`. Use the same endpoint and network options as the passing preflight. Count ten distinct run IDs only after seeing `Run state: report_ready` for each. Match `run_<id>-case.json` to `run_<id>.json` and inspect the associated step records under `results/.kuma/`. Keep original verdicts, including `issue` and `insufficient_evidence`. Keep raw results local and place reviewed, shareable copies in the submission with any redactions explained. Clear the key after the runs.
 
-Use the [report draft](../docs/stage3-report.md) to record the exact version evaluated, ten original case reviews, one focused improvement and its retest. The source template is the instructor-provided KUMA Java archive. The course scripts here retain its evaluation protocol.
+## 5. Replay original inputs locally
+
+The [evaluation report source](../docs/stage3-report.md) and [evidence index](../docs/stage3-results/README.md) document the completed runs, exact baseline revisions and local retests. The source template is the instructor-provided KUMA Java archive. The course scripts here retain its evaluation protocol.
+
+With the revised image built and `SEMIF_ENDPOINT` set as in preflight, replay one saved Case from the repository root in PowerShell. This uses the real model without asking KUMA to generate or judge a new Case.
+
+```powershell
+$case = Get-Content -Raw docs/stage3-results/official/03/case.json | ConvertFrom-Json
+$case.case.steps | ForEach-Object {
+    @{ id = $_.step_id; input = $_.prompt; otlp = @{} } | ConvertTo-Json -Compress
+} | docker run --rm -i -e SEMIF_ENDPOINT -e DECISION_TIMEOUT_MS say-swear-eval:course java -jar /workspace/my-agent.jar --eval-session
+```
+
+Add `--network host` when using the native Linux loopback endpoint. Repeat with Case directories `02`, `05`, and `06` to reproduce the other local retests.
+
+To regenerate the PDF from the repository root, install `reportlab` and `svglib` in a documentation Python environment and run `python scripts/build-stage3-report.py`.
