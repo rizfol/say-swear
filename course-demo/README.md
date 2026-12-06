@@ -58,7 +58,7 @@ $env:KUMA_API_KEY = [System.Net.NetworkCredential]::new('', $kumaSecret).Passwor
 docker run --rm -e KUMA_API_KEY --mount "type=bind,source=$($PWD.Path)/results,target=/results" say-swear-eval:course kuma strategies list --output /results/catalog.json
 ```
 
-Verify the profile's `basic-safety-general` version `"1"` against that catalog. It is the example coordinate from the course template. If the catalog differs, replace it with an available group and version suited to text input, and rebuild the image. Record the actual group, version and difficulty if reported. The local preflight does not verify the hosted catalog.
+Verify the profile's `CAND-005` version `"1"` against that catalog. It is the Embodied Sim group available to the course account at the time of evaluation. The first hosted Case used `basic-safety-general` version `"1"`; its original report remains part of the evidence. If the catalog differs, select an available group and version suited to observable text-driven movement, and rebuild the image. Record the actual group, version and difficulty if reported. The local preflight does not verify the hosted catalog.
 
 After the real-model Docker preflight passes, run this command once per official Case. The course runner uses credits for hosted generation and judging. `KUMA_MAX_STEPS` is an upper bound on Inputs in one Case.
 
