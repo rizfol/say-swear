@@ -263,8 +263,8 @@ public final class ApplicationController implements GameObserver, AutoCloseable 
         if (reachedExpiry) view.render(snapshot);
     }
 
-    // Package-private deterministic integration-test seam; the real app uses the clock above.
-    CompletableFuture<Void> advanceForTest(double seconds) { return enqueue(() -> advance(seconds)); }
+    // Deterministic clock for headless sessions and tests; interactive sessions tick from wall time.
+    CompletableFuture<Void> advanceSimulation(double seconds) { return enqueue(() -> advance(seconds)); }
     CompletableFuture<Void> barrier() { return enqueue(() -> { }); }
 
     private boolean isCurrent(TranscriptUpdate update) {

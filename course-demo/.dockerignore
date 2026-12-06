@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!evaluate.py
+!preflight.py
+!java_session.py
+!local_model.py
+!requirement.md
+!my-agent.jar

@@ -61,19 +61,19 @@ class ApplicationControllerTest {
     @Test
     void fallCleanupInvalidatesInFlightAiAndRecoveryRequiresFreshInput() throws Exception {
         complete(command("right"), ActionType.PRESS, Set.of(Direction.RIGHT), 0);
-        controller.advanceForTest(2).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(2).get(5, TimeUnit.SECONDS);
         assertTrue(controller.getSnapshot().position().distance(controller.getSnapshot().level().start()) > 10);
         complete(command("up"), ActionType.PRESS, Set.of(Direction.UP), 0);
         Call beforeFall = command("down");
-        controller.advanceForTest(0.4).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.4).get(5, TimeUnit.SECONDS);
         assertEquals(PlayerStatus.FALLING, controller.getSnapshot().status());
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
         assertEquals(Vector2.ZERO, controller.getSnapshot().velocity());
 
         complete(beforeFall, ActionType.PRESS, Set.of(Direction.DOWN), 0);
-        controller.advanceForTest(1.0 / 60).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(1.0 / 60).get(5, TimeUnit.SECONDS);
         assertEquals(PlayerStatus.RESPAWNING, controller.getSnapshot().status());
-        controller.advanceForTest(1.0 / 60).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(1.0 / 60).get(5, TimeUnit.SECONDS);
         assertEquals(PlayerStatus.ACTIVE, controller.getSnapshot().status());
         assertEquals(controller.getSnapshot().level().start(), controller.getSnapshot().position());
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
@@ -113,7 +113,7 @@ class ApplicationControllerTest {
         complete(command("a little right"), ActionType.TIMED_PRESS, Set.of(Direction.RIGHT), 200);
         Call relative = command("other way");
         assertEquals(Set.of(Direction.RIGHT), relative.context().heldDirections());
-        controller.advanceForTest(0.2).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.2).get(5, TimeUnit.SECONDS);
         complete(relative, ActionType.SWITCH, Set.of(Direction.LEFT), 0);
 
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
@@ -128,7 +128,7 @@ class ApplicationControllerTest {
         double remaining = durationMs / 1000.0 + 0.1;
         while (remaining > 1e-10) {
             double step = Math.min(frameSeconds, remaining);
-            controller.advanceForTest(step).get(5, TimeUnit.SECONDS);
+            controller.advanceSimulation(step).get(5, TimeUnit.SECONDS);
             remaining -= step;
         }
 
@@ -144,7 +144,7 @@ class ApplicationControllerTest {
     @Test
     void expiryAtTheEndOfAFramePublishesTheReleasedSnapshot() throws Exception {
         complete(command("brief right"), ActionType.TIMED_PRESS, Set.of(Direction.RIGHT), 100);
-        controller.advanceForTest(0.1).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.1).get(5, TimeUnit.SECONDS);
         GameSnapshot state = controller.getSnapshot();
         assertEquals(10 + Player.SPEED * 0.1, state.position().x(), 1e-8);
         assertTrue(state.heldDirections().isEmpty());
@@ -156,18 +156,18 @@ class ApplicationControllerTest {
     void aFallBeforeTimedExpiryCancelsTheRemainingHoldAndStaleInterpretation() throws Exception {
         complete(command("brief up"), ActionType.TIMED_PRESS, Set.of(Direction.UP), 400);
         Call beforeFall = command("right");
-        controller.advanceForTest(0.5).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.5).get(5, TimeUnit.SECONDS);
         assertEquals(PlayerStatus.FALLING, controller.getSnapshot().status());
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
         complete(beforeFall, ActionType.PRESS, Set.of(Direction.RIGHT), 0);
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
 
-        controller.advanceForTest(1.0 / 60).get(5, TimeUnit.SECONDS);
-        controller.advanceForTest(1.0 / 60).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(1.0 / 60).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(1.0 / 60).get(5, TimeUnit.SECONDS);
         assertEquals(PlayerStatus.ACTIVE, controller.getSnapshot().status());
         assertEquals(controller.getSnapshot().level().start(), controller.getSnapshot().position());
         complete(command("right"), ActionType.PRESS, Set.of(Direction.RIGHT), 0);
-        controller.advanceForTest(0.6).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.6).get(5, TimeUnit.SECONDS);
         assertEquals(Set.of(Direction.RIGHT), controller.getSnapshot().heldDirections());
         assertEquals(10 + Player.SPEED * 0.6, controller.getSnapshot().position().x(), 1e-8);
     }
@@ -175,8 +175,8 @@ class ApplicationControllerTest {
     @Test
     void againSendsStructuredMovementAfterExpiryAndExecutesANewTimedMovement() throws Exception {
         complete(command("a little right"), ActionType.TIMED_PRESS, Set.of(Direction.RIGHT), 200);
-        controller.advanceForTest(0.1).get(5, TimeUnit.SECONDS);
-        controller.advanceForTest(0.1).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.1).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.1).get(5, TimeUnit.SECONDS);
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
         Vector2 beforeRepeat = controller.getSnapshot().position();
         assertEquals(controller.getSnapshot().level().start().x() + Player.SPEED * 0.2,
@@ -188,9 +188,9 @@ class ApplicationControllerTest {
         assertEquals(Set.of(Direction.RIGHT), again.context().lastMovement().directions());
         assertEquals(200, again.context().lastMovement().durationMs());
         complete(again, ActionType.REPEAT_LAST, Set.of(), 0);
-        controller.advanceForTest(0.1).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.1).get(5, TimeUnit.SECONDS);
         assertTrue(controller.getSnapshot().position().x() > beforeRepeat.x());
-        controller.advanceForTest(0.1).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.1).get(5, TimeUnit.SECONDS);
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
         assertEquals(beforeRepeat.x() + Player.SPEED * 0.2, controller.getSnapshot().position().x(), 1e-8);
         assertTrue(view.messages.stream().anyMatch(message -> message.contains("REPEAT_LAST TIMED_PRESS [RIGHT] for 200 ms")));
@@ -225,7 +225,7 @@ class ApplicationControllerTest {
         controller.pauseControls();
         flush();
         complete(pending, ActionType.PRESS, Set.of(Direction.LEFT), 0);
-        controller.advanceForTest(0.5).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(0.5).get(5, TimeUnit.SECONDS);
 
         assertTrue(controller.getSnapshot().heldDirections().isEmpty());
         assertEquals(Vector2.ZERO, controller.getSnapshot().velocity());
@@ -235,7 +235,7 @@ class ApplicationControllerTest {
     @Test
     void restartInvalidatesAnOutstandingResponseAndResetsTheActualGame() throws Exception {
         complete(command("right"), ActionType.PRESS, Set.of(Direction.RIGHT), 0);
-        controller.advanceForTest(1).get(5, TimeUnit.SECONDS);
+        controller.advanceSimulation(1).get(5, TimeUnit.SECONDS);
         assertNotEquals(controller.getSnapshot().level().start(), controller.getSnapshot().position());
         Call old = command("left");
         controller.restart();

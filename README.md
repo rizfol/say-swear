@@ -12,6 +12,7 @@ The application is **Java 21**, with a **JavaFX GUI and a terminal CLI sharing o
 |---|---|
 | Revised Stage 1 design report | [docs/stage1-report.md](docs/stage1-report.md) |
 | Stage 2 implementation report | [stage2-report.pdf](stage2-report.pdf) ([editable report source](docs/stage2-report.md)) |
+| Stage 3 evaluation setup and report draft | [course-demo/README.md](course-demo/README.md) and [docs/stage3-report.md](docs/stage3-report.md) |
 | Current class, use-case, and sequence diagrams | [docs/uml/](docs/uml/) |
 | Original Stage 1 snapshot | Git history (Git commit `56da5fd95c43dde4760032e59a36787a2c74049c`) |
 | Stage 2 feature → implementation mapping | [docs/feature-implementation-mapping.md](docs/feature-implementation-mapping.md) |

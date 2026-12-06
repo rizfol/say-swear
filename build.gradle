@@ -24,8 +24,13 @@ def arm = System.getProperty('os.arch').toLowerCase(Locale.ROOT) in ['aarch64', 
 def fxPlatform = os.contains('win') ? 'win' : os.contains('mac') ? (arm ? 'mac-aarch64' : 'mac') : (arm ? 'linux-aarch64' : 'linux')
 def sherpaPlatform = os.contains('win') ? (arm ? 'win-arm64' : 'win-x64') : os.contains('mac') ? (arm ? 'osx-aarch64' : 'osx-x64') : (arm ? 'linux-aarch64' : 'linux-x64')
 
+configurations {
+    evaluationRuntime
+    implementation.extendsFrom(evaluationRuntime)
+}
+
 dependencies {
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.19.4'
+    evaluationRuntime 'com.fasterxml.jackson.core:jackson-databind:2.19.4'
     implementation 'org.jline:jline-reader:3.30.16'
     runtimeOnly 'org.jline:jline-terminal-jni:3.30.16'
     implementation "org.openjfx:javafx-base:21.0.8:${fxPlatform}"
@@ -96,4 +101,22 @@ tasks.register('runCli', JavaExec) {
 tasks.named('wrapper') {
     gradleVersion = '8.14.2'
     distributionType = Wrapper.DistributionType.BIN
+}
+
+tasks.register('evalJar', Jar) {
+    group = 'build'
+    description = 'Package the headless Java agent for the official KUMA session runner.'
+    archiveFileName = 'my-agent.jar'
+    destinationDirectory = layout.buildDirectory.dir('evaluation')
+    manifest.attributes('Main-Class': 'com.sayswear.app.EvalMain')
+    from sourceSets.main.output
+    from { configurations.evaluationRuntime.collect { zipTree(it) } }
+    // All dependencies are loaded on the classpath in this standalone JAR.
+    exclude 'module-info.class', 'META-INF/versions/**'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named('test', Test) {
+    dependsOn tasks.named('evalJar')
+    systemProperty 'sayswear.test.evalJar', tasks.named('evalJar', Jar).flatMap { it.archiveFile }.get().asFile
 }
